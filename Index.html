@@ -1,0 +1,1025 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7f2">
+<title>OWL RED COMMUNITY</title>
+
+<style>
+:root {
+  --bg:#fff8f4;
+  --surface:#ffffff;
+  --surface2:#fff0e9;
+  --ink:#302033;
+  --muted:#907f8b;
+  --line:#f1e3e1;
+  --coral:#f46d64;
+  --orange:#ffad69;
+  --pink:#e85d91;
+  --plum:#68415f;
+  --sunset:linear-gradient(115deg,#ffbd72 0%,#ff866c 48%,#e75d91 100%);
+  --shadow:0 12px 35px rgba(106,58,76,.075);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family:Inter,Arial,sans-serif;
+  background:
+    radial-gradient(ellipse at 0% 0%,#ffe5d5 0%,transparent 32%),
+    var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+}
+
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible {
+  outline:2px solid var(--coral);
+  outline-offset:3px;
+}
+
+.topbar {
+  height:68px;
+  background:rgba(255,250,247,.94);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 max(18px,calc((100vw - 1250px)/2));
+}
+
+.brand {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:-1px;
+  color:var(--plum);
+}
+
+.brand span {
+  background:var(--sunset);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.header-actions {display:flex;gap:9px}
+
+.round-btn {
+  border:1px solid var(--line);
+  background:white;
+  width:40px;height:40px;
+  border-radius:50%;
+  color:var(--plum);
+  font-size:18px;
+}
+
+.layout {
+  max-width:1250px;
+  margin:auto;
+  padding:25px 18px;
+  display:grid;
+  grid-template-columns:225px minmax(0,650px) 270px;
+  gap:22px;
+}
+
+.sidebar,.rightbar {
+  position:sticky;
+  top:88px;
+  align-self:start;
+}
+
+.panel {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:21px;
+  padding:17px;
+  box-shadow:var(--shadow);
+  margin-bottom:17px;
+}
+
+.profile {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-bottom:17px;
+}
+
+.avatar {
+  width:43px;height:43px;
+  border-radius:50%;
+  object-fit:cover;
+  background:var(--sunset);
+  padding:2px;
+}
+
+.avatar-inner {
+  width:100%;height:100%;
+  border-radius:50%;
+  background:#f8ded5;
+  display:grid;
+  place-items:center;
+  color:var(--plum);
+  font-weight:800;
+}
+
+.small {font-size:12px;color:var(--muted)}
+.bold {font-weight:750}
+
+.nav-item {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:13px;
+  color:#786875;
+  background:transparent;
+  text-align:left;
+  margin:3px 0;
+  font-size:14px;
+}
+
+.nav-item .ico {font-size:19px;width:23px;text-align:center}
+
+.nav-item.active {
+  background:linear-gradient(100deg,#fff0e7,#fff0f2);
+  color:#c45e6d;
+  font-weight:750;
+}
+
+.nav-item:hover {background:var(--surface2)}
+
+.section-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.section-heading h2 {font-size:17px}
+.section-heading a {font-size:12px;color:var(--coral);text-decoration:none}
+
+.stories {
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:3px 1px 7px;
+}
+
+.stories::-webkit-scrollbar {display:none}
+
+.story {
+  flex:0 0 66px;
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.story-ring {
+  width:62px;height:62px;
+  border-radius:50%;
+  padding:3px;
+  background:var(--sunset);
+  margin:0 auto 7px;
+}
+
+.story-photo {
+  width:100%;height:100%;
+  border:3px solid white;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#fbe5dd;
+  color:var(--plum);
+  font-size:22px;
+  overflow:hidden;
+}
+
+.story-photo img {
+  width:100%;height:100%;object-fit:cover;
+}
+
+.composer {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.composer-input {
+  min-width:0;
+  flex:1;
+  background:#fff7f4;
+  border:1px solid var(--line);
+  border-radius:25px;
+  padding:13px 16px;
+  color:var(--ink);
+}
+
+.primary-btn {
+  background:var(--sunset);
+  color:white;
+  font-weight:750;
+  border:0;
+  border-radius:13px;
+  padding:12px 17px;
+  box-shadow:0 6px 17px rgba(232,103,112,.19);
+}
+
+.primary-btn:hover {filter:saturate(1.1);transform:translateY(-1px)}
+
+.post {padding:18px}
+
+.post-head {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:13px;
+}
+
+.post-content {
+  line-height:1.65;
+  font-size:14px;
+  margin-bottom:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.post-image {
+  width:100%;
+  max-height:440px;
+  object-fit:cover;
+  border-radius:15px;
+  background:#f8e9e3;
+}
+
+.post-actions {
+  display:flex;
+  justify-content:space-between;
+  gap:5px;
+  border-top:1px solid var(--line);
+  margin-top:13px;
+  padding-top:10px;
+}
+
+.post-actions button {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:8px 5px;
+  border-radius:9px;
+  font-size:13px;
+}
+
+.post-actions button:hover,
+.post-actions button.liked {color:var(--coral);background:#fff3ef}
+
+.preview {
+  display:none;
+  margin-top:13px;
+}
+
+.preview img,.preview video {
+  max-width:100%;
+  max-height:260px;
+  border-radius:13px;
+}
+
+.right-title {font-size:15px;margin-bottom:13px}
+
+.sunset-card {
+  background:var(--sunset);
+  color:white;
+  border:0;
+  overflow:hidden;
+  position:relative;
+}
+
+.sunset-card:after {
+  content:"";
+  position:absolute;
+  width:150px;height:150px;
+  border-radius:50%;
+  background:rgba(255,255,255,.15);
+  right:-65px;top:-65px;
+}
+
+.sunset-card p {font-size:13px;line-height:1.6;opacity:.95}
+.sunset-number {font-size:28px;font-weight:900;margin:10px 0}
+
+.progress {
+  height:8px;
+  border-radius:20px;
+  background:rgba(255,255,255,.35);
+  overflow:hidden;
+  margin:12px 0 5px;
+}
+
+.progress span {
+  display:block;
+  width:0%;
+  height:100%;
+  background:white;
+  border-radius:20px;
+}
+
+.muted-text {font-size:12px;color:var(--muted);line-height:1.6}
+
+.menu-toggle {display:none}
+
+.mobile-nav {display:none}
+
+.page {display:none}
+.page.active {display:block}
+
+.empty-state {
+  text-align:center;
+  padding:30px 15px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+@media(max-width:1000px) {
+  .layout {grid-template-columns:210px minmax(0,1fr)}
+  .rightbar {display:none}
+}
+
+@media(max-width:700px) {
+  .topbar {height:59px;padding:0 14px}
+  .menu-toggle {display:inline-grid;place-items:center}
+  .layout {display:block;padding:13px 12px}
+  .sidebar {
+    display:none;
+    position:fixed;
+    z-index:30;
+    top:59px;bottom:0;left:0;
+    width:270px;
+    padding:14px;
+    overflow-y:auto;
+    background:#fffaf7;
+    border-right:1px solid var(--line);
+  }
+  .sidebar.open {display:block}
+  .panel {border-radius:17px;padding:15px}
+  .mobile-nav {
+    display:flex;
+    position:fixed;
+    z-index:25;
+    bottom:0;left:0;right:0;
+    justify-content:space-around;
+    background:rgba(255,250,247,.97);
+    backdrop-filter:blur(15px);
+    border-top:1px solid var(--line);
+    padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav button {
+    background:transparent;
+    color:#8f7d89;
+    border:0;
+    font-size:11px;
+    min-width:49px;
+  }
+  .mobile-nav button span {display:block;font-size:20px;margin-bottom:3px}
+  .mobile-nav button.active {color:var(--coral);font-weight:800}
+  body {padding-bottom:76px}
+}
+</style>
+</head>
+
+<div id="owlAuth" style="
+display:flex;position:fixed;inset:0;z-index:100;
+background:rgba(35,20,35,.65);
+backdrop-filter:blur(8px);
+align-items:center;justify-content:center;padding:18px">
+
+  <div style="
+  width:100%;max-width:420px;background:#fffaf7;
+  border-radius:24px;padding:25px;color:#302033">
+
+    <div style="font-size:24px;font-weight:900;margin-bottom:7px">
+      OWL <span style="color:#ed7580">RED</span>
+    </div>
+    <p style="color:#907f8b;margin-bottom:20px">
+      Bienvenue dans votre communauté.
+    </p>
+
+    <div style="display:flex;gap:8px;margin-bottom:18px">
+      <button onclick="owlAuthMode('login')" id="owlLoginTab"
+      style="flex:1;padding:12px;border:0;border-radius:12px;background:#ffe5dc;color:#713f54">
+        Connexion
+      </button>
+      <button onclick="owlAuthMode('signup')" id="owlSignupTab"
+      style="flex:1;padding:12px;border:0;border-radius:12px;background:#fff0eb;color:#713f54">
+        Inscription
+      </button>
+    </div>
+
+    <div id="owlNameFields">
+      <input id="owlFirstName" placeholder="Prénom"
+      style="width:100%;padding:13px;border:1px solid #f1e3e1;border-radius:12px;margin-bottom:10px">
+      <input id="owlLastName" placeholder="Nom"
+      style="width:100%;padding:13px;border:1px solid #f1e3e1;border-radius:12px;margin-bottom:10px">
+    </div>
+
+    <input id="owlEmail" type="email" placeholder="Adresse Gmail ou email"
+    autocomplete="email"
+    style="width:100%;padding:13px;border:1px solid #f1e3e1;border-radius:12px;margin-bottom:10px">
+
+    <input id="owlPassword" type="password" placeholder="Mot de passe"
+    autocomplete="current-password"
+    style="width:100%;padding:13px;border:1px solid #f1e3e1;border-radius:12px;margin-bottom:15px">
+
+    <button onclick="owlSubmitAuth()" id="owlSubmit"
+    style="width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(115deg,#ffbd72,#ff866c,#e75d91);color:white;font-weight:800">
+      Se connecter
+    </button>
+<button type="button" onclick="owlForgotPassword()"
+style="display:block;width:100%;margin-top:12px;border:0;background:transparent;color:#d86b83;font-weight:700;padding:10px">
+  Mot de passe oublié ?
+</button>
+
+
+    <p id="owlAuthMessage" style="font-size:13px;margin-top:14px;color:#79566c"></p>
+
+    <button onclick="document.getElementById('owlAuth').style.display='none'"
+    style="width:100%;padding:12px;background:transparent;border:0;color:#907f8b">
+      Fermer
+    </button>
+  </div>
+</div>
+
+<button onclick="owlLogout()" id="owlLogoutButton"
+style="display:none;position:fixed;right:15px;bottom:85px;z-index:15;padding:11px 15px;border:0;border-radius:12px;background:#68415f;color:white">
+Déconnexion
+</button>
+
+<body>
+
+<header class="topbar">
+  <button class="round-btn menu-toggle" onclick="toggleMenu()">☰</button>
+  <div class="brand">OWL <span>RED</span></div>
+  <div class="header-actions">
+    <button class="round-btn" aria-label="Rechercher" onclick="navigate('explore')">⌕</button>
+    <button class="round-btn" aria-label="Notifications" onclick="navigate('notifications')">♧</button>
+    <button class="round-btn" aria-label="Messages" onclick="navigate('messages')">✉</button>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <section class="panel">
+    <div class="profile">
+      <div class="avatar"><div class="avatar-inner">O</div></div>
+      <div>
+        <div class="bold" id="sideName">Mon compte</div>
+        <div class="small">OWL RED COMMUNITY</div>
+      </div>
+    </div>
+
+    <button class="nav-item active" data-page="home" onclick="navigate('home')"><span class="ico">⌂</span>Accueil</button>
+    <button class="nav-item" data-page="explore" onclick="navigate('explore')"><span class="ico">⌕</span>Explorer</button>
+    <button class="nav-item" data-page="videos" onclick="navigate('videos')"><span class="ico">▷</span>Vidéos</button>
+    <button class="nav-item" data-page="messages" onclick="navigate('messages')"><span class="ico">✉</span>Messages</button>
+    <button class="nav-item" data-page="groups" onclick="navigate('groups')"><span class="ico">♧</span>Groupes</button>
+    <button class="nav-item" data-page="marketplace" onclick="navigate('marketplace')"><span class="ico">▤</span>Marketplace</button>
+    <button class="nav-item" data-page="wallet" onclick="navigate('wallet')"><span class="ico">◈</span>Portefeuille OWL</button>
+    <button class="nav-item" data-page="mining" onclick="navigate('mining')"><span class="ico">☀</span>Minage OWL</button>
+    <button class="nav-item" data-page="profile" onclick="navigate('profile')"><span class="ico">♙</span>Mon profil</button>
+    <button class="nav-item" data-page="settings" onclick="navigate('settings')"><span class="ico">⚙</span>Paramètres</button>
+  </section>
+</aside>
+
+<main>
+
+<section class="page active" id="page-home">
+
+  <section class="panel">
+    <div class="section-heading">
+      <h2>Vos stories</h2>
+      <a href="#" onclick="navigate('stories');return false">Tout voir</a>
+    </div>
+    <div class="stories">
+      <div class="story">
+        <div class="story-ring"><div class="story-photo">＋</div></div>
+        Ajouter
+      </div>
+      <div class="story">
+        <div class="story-ring"><div class="story-photo">🌅</div></div>
+        Découverte
+      </div>
+      <div class="story">
+        <div class="story-ring"><div class="story-photo">✨</div></div>
+        Créateurs
+      </div>
+      <div class="story">
+        <div class="story-ring"><div class="story-photo">🌸</div></div>
+        Communauté
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="composer">
+      <div class="avatar"><div class="avatar-inner">O</div></div>
+      <input class="composer-input" id="postText" placeholder="Partagez un moment avec la communauté...">
+      <button class="primary-btn" onclick="publishPost()">Publier</button>
+    </div>
+
+    <div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">
+      <button class="nav-item" style="width:auto;margin:0" onclick="document.getElementById('mediaInput').click()">▧ Photo / Vidéo</button>
+      <button class="nav-item" style="width:auto;margin:0" onclick="navigate('stories')">◉ Story</button>
+    </div>
+
+    <input type="file" id="mediaInput" accept="image/*,video/*" hidden onchange="previewMedia(event)">
+    <div class="preview" id="mediaPreview"></div>
+    <div class="small" id="postMessage" style="margin-top:8px"></div>
+  </section>
+
+  <div class="section-heading" style="padding:5px 3px">
+    <h2>Fil d'actualité</h2>
+    <span class="small">Pour vous</span>
+  </div>
+
+  <div id="feed">
+    <article class="panel post">
+      <div class="post-head">
+        <div class="avatar"><div class="avatar-inner">O</div></div>
+        <div>
+          <div class="bold">OWL RED COMMUNITY</div>
+          <div class="small">Bienvenue dans la communauté</div>
+        </div>
+      </div>
+      <p class="post-content">
+        Bienvenue sur OWL RED ! Un nouvel espace pour partager,
+        échanger, découvrir et construire une belle communauté.
+      </p>
+      <div class="post-actions">
+        <button onclick="likePost(this)">♡ J'aime</button>
+        <button onclick="commentPost()">▢ Commenter</button>
+        <button onclick="sharePost()">↗ Partager</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="page" id="page-explore">
+  <section class="panel">
+    <h2 class="right-title">Explorer OWL RED</h2>
+    <p class="muted-text">Découvrez les membres, les publications et les communautés.</p>
+    <input class="composer-input" style="width:100%;margin-top:15px" placeholder="Rechercher...">
+  </section>
+</section>
+
+<section class="page" id="page-videos">
+  <section class="panel">
+    <h2 class="right-title">Vidéos</h2>
+    <div class="empty-state">Les vidéos de la communauté apparaîtront ici.</div>
+  </section>
+</section>
+
+<section class="page" id="page-stories">
+  <section class="panel">
+    <h2 class="right-title">Stories</h2>
+    <p class="muted-text">Partagez des moments qui disparaissent après leur durée de publication.</p>
+    <button class="primary-btn" style="margin-top:15px" onclick="document.getElementById('mediaInput').click()">Choisir un média</button>
+  </section>
+</section>
+
+<section class="page" id="page-messages">
+  <section class="panel">
+    <h2 class="right-title">Messages</h2>
+    <div class="empty-state">Vos conversations apparaîtront ici.</div>
+  </section>
+</section>
+
+<section class="page" id="page-groups">
+  <section class="panel">
+    <h2 class="right-title">Groupes</h2>
+    <div class="empty-state">Découvrez et rejoignez des groupes.</div>
+  </section>
+</section>
+
+<section class="page" id="page-marketplace">
+  <section class="panel">
+    <h2 class="right-title">Marketplace</h2>
+    <p class="muted-text">Découvrez les annonces et les produits de la communauté.</p>
+  </section>
+</section>
+
+<section class="page" id="page-wallet">
+  <section class="panel">
+    <h2 class="right-title">Portefeuille OWL</h2>
+    <p class="muted-text">Votre solde de points OWL sera chargé depuis votre compte sécurisé.</p>
+    <div class="sunset-card panel" style="margin-top:15px">
+      <p>Solde communautaire</p>
+      <div class="sunset-number">— OWL</div>
+      <p>En attente de connexion sécurisée</p>
+    </div>
+  </section>
+</section>
+
+<section class="page" id="page-mining">
+  <section class="panel">
+    <h2 class="right-title">Minage communautaire</h2>
+    <p class="muted-text">Suivez votre session et vos récompenses de points OWL.</p>
+    <div class="empty-state">Les informations réelles seront chargées depuis Supabase.</div>
+  </section>
+</section>
+
+<section class="page" id="page-profile">
+  <section class="panel">
+    <h2 class="right-title">Mon profil</h2>
+    <p class="muted-text">Votre profil, votre présentation et vos publications.</p>
+  </section>
+</section>
+
+<section class="page" id="page-notifications">
+  <section class="panel">
+    <h2 class="right-title">Notifications</h2>
+    <div class="empty-state">Vos notifications apparaîtront ici.</div>
+  </section>
+</section>
+
+<section class="page" id="page-settings">
+  <section class="panel">
+    <h2 class="right-title">Paramètres</h2>
+    <p class="muted-text">Compte, confidentialité, sécurité et préférences.</p>
+  </section>
+</section>
+
+</main>
+
+<aside class="rightbar">
+  <section class="panel sunset-card">
+    <h3 class="right-title">Votre espace OWL</h3>
+    <p>Votre progression communautaire en un seul endroit.</p>
+    <div class="sunset-number">OWL RED</div>
+    <div class="progress"><span></span></div>
+    <p>Connectez votre compte pour afficher vos données.</p>
+  </section>
+
+  <section class="panel">
+    <h3 class="right-title">À découvrir</h3>
+    <p class="muted-text">
+      Tendances<br><br>
+      Communautés<br><br>
+      Créateurs<br><br>
+      Nouveautés
+    </p>
+  </section>
+</aside>
+
+</div>
+
+<nav class="mobile-nav">
+  <button class="active" data-mobile="home" onclick="navigate('home')"><span>⌂</span>Accueil</button>
+  <button data-mobile="explore" onclick="navigate('explore')"><span>⌕</span>Explorer</button>
+  <button onclick="document.getElementById('postText').focus()"><span>＋</span>Créer</button>
+  <button data-mobile="messages" onclick="navigate('messages')"><span>✉</span>Messages</button>
+  <button data-mobile="profile" onclick="navigate('profile')"><span>♙</span>Profil</button>
+</nav>
+
+<script>
+let selectedMedia = null;
+let selectedMediaUrl = null;
+
+function toggleMenu() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+function navigate(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + name);
+  if (page) page.classList.add('active');
+
+  document.querySelectorAll('[data-page]').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === name);
+  });
+
+  document.querySelectorAll('[data-mobile]').forEach(b => {
+    b.classList.toggle('active', b.dataset.mobile === name);
+  });
+
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function previewMedia(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith('image/') && !file.type.startsWith('video/')) {
+    alert('Choisissez une image ou une vidéo.');
+    return;
+  }
+
+  selectedMedia = file;
+  if (selectedMediaUrl) URL.revokeObjectURL(selectedMediaUrl);
+  selectedMediaUrl = URL.createObjectURL(file);
+
+  const box = document.getElementById('mediaPreview');
+  box.style.display = 'block';
+
+  if (file.type.startsWith('image/')) {
+    box.innerHTML = '<img alt="Aperçu du média">';
+    box.querySelector('img').src = selectedMediaUrl;
+  } else {
+    box.innerHTML = '<video controls></video>';
+    box.querySelector('video').src = selectedMediaUrl;
+  }
+
+  document.getElementById('postMessage').textContent =
+    'Aperçu prêt. Le transfert vers le serveur sera activé avec Supabase.';
+}
+
+function publishPost() {
+  const input = document.getElementById('postText');
+  const message = document.getElementById('postMessage');
+  const text = input.value.trim();
+
+  if (!text && !selectedMedia) {
+    message.textContent = 'Ajoutez un texte ou un média.';
+    return;
+  }
+
+  const article = document.createElement('article');
+  article.className = 'panel post';
+
+  const head = document.createElement('div');
+  head.className = 'post-head';
+  head.innerHTML = '<div class="avatar"><div class="avatar-inner">O</div></div><div><div class="bold">Ma publication</div><div class="small">À l’instant · Aperçu local</div></div>';
+  article.appendChild(head);
+
+  if (text) {
+    const p = document.createElement('p');
+    p.className = 'post-content';
+    p.textContent = text;
+    article.appendChild(p);
+  }
+
+  if (selectedMedia && selectedMediaUrl) {
+    let media;
+    if (selectedMedia.type.startsWith('image/')) {
+      media = document.createElement('img');
+      media.src = selectedMediaUrl;
+    } else {
+      media = document.createElement('video');
+      media.src = selectedMediaUrl;
+      media.controls = true;
+    }
+    media.className = 'post-image';
+    article.appendChild(media);
+  }
+
+  const actions = document.createElement('div');
+  actions.className = 'post-actions';
+  actions.innerHTML =
+    '<button onclick="likePost(this)">♡ J’aime</button>' +
+    '<button onclick="commentPost()">▢ Commenter</button>' +
+    '<button onclick="sharePost()">↗ Partager</button>';
+  article.appendChild(actions);
+
+  document.getElementById('feed').prepend(article);
+
+  input.value = '';
+  selectedMedia = null;
+  selectedMediaUrl = null;
+  document.getElementById('mediaPreview').innerHTML = '';
+  document.getElementById('mediaPreview').style.display = 'none';
+  document.getElementById('mediaInput').value = '';
+  message.textContent = 'Aperçu ajouté à votre fil sur cet appareil.';
+}
+
+function likePost(button) {
+  button.classList.toggle('liked');
+  button.textContent = button.classList.contains('liked')
+    ? '♥ J’aime'
+    : '♡ J’aime';
+}
+
+
+function commentPost() {
+  alert('Les commentaires seront raccordés à Supabase dans la prochaine étape.');
+}
+
+function sharePost() {
+  alert('Le partage sera raccordé dans la prochaine étape.');
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+window.owlSupabase = window.supabase.createClient(
+  "https://xngxkesradalrhsikrsz.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhuZ3hrZXNyYWRhbHJoc2lrcnN6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0ODQ4NTIsImV4cCI6MjExMjA2MDg1Mn0.Kj8SF-Pr_HWVSGhlcP46P-0mlbyBwB3hAOLqZO5rNIQ"
+);
+</script>
+
+<script>
+(async function () {
+  const supabase = window.owlSupabase;
+  const feed = document.getElementById("feed");
+
+  if (!supabase || !feed) {
+    console.error("Supabase ou zone des publications introuvable.");
+    return;
+  }
+
+  feed.textContent = "Chargement des publications...";
+
+  const { data, error } = await supabase
+    .from("owl_posts")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(30);
+
+  if (error) {
+    console.error("Erreur Supabase :", error);
+    feed.textContent = "Erreur de chargement des publications.";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    feed.textContent = "Aucune publication pour le moment.";
+    return;
+  }
+
+  feed.replaceChildren();
+
+  data.forEach(post => {
+    const article = document.createElement("article");
+    article.className = "panel post";
+
+    const name = document.createElement("div");
+    name.className = "bold";
+    name.textContent = "Membre OWL RED";
+
+    const date = document.createElement("div");
+    date.className = "small";
+    date.textContent = post.created_at
+      ? new Date(post.created_at).toLocaleString("fr-FR")
+      : "";
+
+    const content = document.createElement("p");
+    content.className = "post-content";
+    content.textContent = post.content || "";
+
+    article.append(name, date, content);
+    feed.appendChild(article);
+  });
+
+  console.log("Publications chargées :", data.length);
+})();
+</script>
+
+
+<script>
+
+  
+let owlCurrentAuthMode = "login";
+
+function owlAuthMode(mode) {
+  owlCurrentAuthMode = mode;
+
+  const signup = mode === "signup";
+
+  document.getElementById("owlNameFields").style.display =
+    signup ? "block" : "none";
+
+  document.getElementById("owlSignupTab").style.background =
+    signup ? "#ffe5dc" : "#fff0eb";
+
+  document.getElementById("owlLoginTab").style.background =
+    signup ? "#fff0eb" : "#ffe5dc";
+
+  document.getElementById("owlSubmit").textContent =
+    signup ? "Créer mon compte" : "Se connecter";
+
+  document.getElementById("owlAuthMessage").textContent = "";
+}
+
+
+async function owlSubmitAuth() {
+  const firstName = document.getElementById("owlFirstName").value.trim();
+  const lastName = document.getElementById("owlLastName").value.trim();
+  const email = document.getElementById("owlEmail").value.trim();
+  const password = document.getElementById("owlPassword").value;
+
+  const signup = owlCurrentAuthMode === "signup";
+
+  const button = document.getElementById("owlSubmit");
+  const message = document.getElementById("owlAuthMessage");
+  const supabase = window.owlSupabase;
+
+  if (!supabase) {
+    message.textContent = "Connexion Supabase indisponible.";
+    return;
+  }
+
+  if (!email || !password) {
+    message.textContent = "Entre ton e-mail et ton mot de passe.";
+    return;
+  }
+
+  if (signup && (!firstName || !lastName)) {
+    message.textContent = "Entre ton prénom et ton nom.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Patientez...";
+
+  try {
+    if (signup) {
+      const { error } = await supabase.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            first_name: firstName,
+            last_name: lastName
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      message.textContent =
+        "Inscription envoyée. Vérifie ton e-mail pour confirmer ton compte.";
+
+    } else {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      if (error) throw error;
+
+      message.textContent = "Connexion réussie !";
+
+      document.getElementById("owlAuth").style.display = "none";
+
+      document.getElementById("sideName").textContent =
+        data.user.user_metadata.first_name || email;
+    }
+
+  } catch (error) {
+    message.textContent = "Erreur : " + error.message;
+
+  } finally {
+    button.disabled = false;
+    button.textContent = signup ? "Créer mon compte" : "Se connecter";
+  }
+}
+
+
+async function owlForgotPassword() {
+  const email = document.getElementById("owlEmail").value.trim();
+  const message = document.getElementById("owlAuthMessage");
+
+  if (!email) {
+    message.textContent = "Entre d'abord ton adresse Gmail.";
+    return;
+  }
+
+  const supabase = window.owlSupabase;
+
+  if (!supabase) {
+    message.textContent = "Supabase n'est pas connecté.";
+    return;
+  }
+
+  try {
+    message.textContent = "Envoi du lien de récupération...";
+
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: "http://localhost:3000"
+    });
+
+    if (error) throw error;
+
+    message.textContent =
+      "Lien envoyé ! Vérifie ta boîte Gmail.";
+
+  } catch (error) {
+    message.textContent = "Erreur : " + error.message;
+  }
+}
+
+owlAuthMode("login");
+
+
+</script>
+
+</body>
+</html>
